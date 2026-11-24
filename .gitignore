@@ -1,0 +1,25 @@
+# Model weights and exports
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+adapter/
+outputs/
+checkpoints/
+finetune-runs/
+
+# Local runtime files
+ledger.db
+results_*.jsonl
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets
+.env

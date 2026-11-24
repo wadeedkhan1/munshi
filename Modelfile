@@ -1,0 +1,6 @@
+# Munshi: fine-tuned Qwen3 1.7B (Roman Urdu message -> JSON ledger entry)
+# Build:  ollama create munshi -f Modelfile
+# Run:    ollama run munshi
+FROM ./finetuned-q4_k_m.gguf
+PARAMETER temperature 0
+PARAMETER num_ctx 2048

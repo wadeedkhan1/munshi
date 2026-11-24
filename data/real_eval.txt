@@ -1,0 +1,9 @@
+# Real, hand-written shopkeeper messages for evaluation. See data/REAL_EVAL.md.
+# One per line:  message | type | party | item | qty | unit | amount     ("-" = null)
+# type: udhaar, payment, sale, purchase, expense
+# unit: kg, litre, packet, dozen, bori, piece
+#
+# Examples (remove the leading "# " to use a line):
+# Ahmed ko 5 kilo chawal udhaar diye | udhaar | Ahmed | chawal | 5 | kg | -
+# Bilal ne 2000 jama karwaye | payment | Bilal | - | - | - | 2000
+# bijli ka bill 3500 diya | expense | - | bijli bill | - | - | 3500

@@ -1,0 +1,26 @@
+# DRAFT showcase entry. Every TODO must be filled from real runs and links; do not estimate.
+project_name: Munshi
+slug: munshi
+event: qwen-local-hackathon-2026
+members:
+  - name: TODO
+    github: TODO
+one_liner: Offline bookkeeping assistant for Pakistani shopkeepers - a fine-tuned Qwen3 1.7B turns a Roman-Urdu message into one JSON ledger entry, and plain code keeps the balances.
+base_model: Qwen3 1.7B  # TODO: exact ID from finetune-anywhere configs/models.yaml ("starter")
+training_tool: finetune-anywhere
+training_platform: Google Colab  # TODO: GPU type
+method: LoRA on a 4-bit base (QLoRA) with Unsloth  # TODO: confirm rank/epochs actually used
+dataset:
+  description: Synthetic Roman-Urdu shop messages (udhaar, payment, sale, purchase, expense) -> JSON ledger entries, chat format; eval split uses held-out names, items and phrasings.
+  size: 1500 train / 150 valid / 150 eval  # plus real_eval: TODO n
+  link: TODO
+model_link: TODO
+quantization: Q4_K_M (GGUF)
+runtime: Ollama
+hardware_tested: TODO
+demo_video: TODO
+repo_link: TODO
+before_after:
+  prompt: TODO  # pick a real row from results_*.jsonl after running evaluate.py
+  base_output: TODO
+  finetuned_output: TODO

@@ -78,6 +78,10 @@ All results come from `evaluate.py` (temperature 0, Ollama). An exact match mean
 | Munshi | synthetic eval (150) | **94/150 (63%)** | 150/150 | 81 / 91 / 79 / 91 / 91 / 96 % | 2.24 s |
 | qwen3:1.7b (base) | real eval (50) | 16/50 (32%) | 50/50 | 64 / 64 / 64 / 60 / 72 / 82 % | 2.25 s |
 | Munshi | real eval (50) | **34/50 (68%)** | 50/50 | 86 / 98 / 90 / 92 / 94 / 94 % | 2.35 s |
+| qwen2.5:7b (larger, not fine-tuned) | synthetic eval (150) | 46/150 (31%) | 150/150 | 89 / 91 / 48 / 94 / 86 / 86 % | 2.72 s |
+| qwen2.5:7b (larger, not fine-tuned) | real eval (50) | 31/50 (62%) | 50/50 | 76 / 96 / 86 / 94 / 90 / 90 % | 2.62 s |
+| llama3.2:3b (not fine-tuned) | synthetic eval (150) | 5/150 (3%) | 150/150 | 61 / 57 / 34 / 66 / 49 / 71 % | 2.39 s |
+| llama3.2:3b (not fine-tuned) | real eval (50) | 3/50 (6%) | 50/50 | 52 / 64 / 64 / 66 / 52 / 76 % | 2.33 s |
 
 Hardware used for evaluation: NVIDIA RTX 5060 (8 GB), Ollama 0.40.18, Q4_K_M GGUF.
 

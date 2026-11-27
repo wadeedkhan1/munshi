@@ -1,26 +1,28 @@
-# DRAFT showcase entry. Every TODO must be filled from real runs and links; do not estimate.
+# DRAFT showcase entry, matching finetune-anywhere schema/model.schema.json.
+# Goes in showcase/qwen-local-hackathon-2026/munshi/ of a finetune-anywhere fork.
+# Every TODO must be filled from real links before the PR; do not estimate.
 project_name: Munshi
 slug: munshi
 event: qwen-local-hackathon-2026
 members:
   - name: TODO
     github: TODO
-one_liner: Offline bookkeeping assistant for Pakistani shopkeepers - a fine-tuned Qwen3 1.7B turns a Roman-Urdu message into one JSON ledger entry, and plain code keeps the balances.
+one_liner: Offline bookkeeping for Pakistani shops - fine-tuned Qwen3 1.7B turns Roman-Urdu notes into ledger entries
 base_model: Qwen/Qwen3-1.7B
-training_tool: finetune-anywhere
-training_platform: Local NVIDIA RTX 5060 (8 GB), WSL2
-method: LoRA on a 4-bit base (QLoRA) with Unsloth, rank 16, 3 epochs
+training_tool: unsloth   # finetune-anywhere paths/nvidia-gpu/train_unsloth.py
+training_platform: local-nvidia   # RTX 5060 8 GB, WSL2
+method: qlora   # rank 16, alpha 32, 3 epochs
 dataset:
-  description: Synthetic Roman-Urdu shop messages (udhaar, payment, sale, purchase, expense) -> JSON ledger entries, chat format; eval split uses held-out names, items and phrasings.
-  size: 1500 train / 150 valid / 150 eval, plus 50 hand-written real_eval
-  link: TODO
-model_link: TODO
+  description: Synthetic Roman-Urdu shop messages (udhaar, payment, sale, purchase, expense) to JSON ledger entries, chat format. 1500 train / 150 valid / 150 eval with held-out names, items and phrasings, plus 50 hand-written real eval messages.
+  size: 1500
+  link: TODO   # https link to the public repo's data/ folder
+model_link: TODO   # must be https://huggingface.co/... or https://modelscope.cn/...
 quantization: Q4_K_M (GGUF)
-runtime: Ollama
+runtime: ollama
 hardware_tested: NVIDIA RTX 5060 (8 GB), Ollama 0.40.18, Q4_K_M
-demo_video: TODO
+demo_video: TODO   # public LinkedIn or X post tagging M Junaid and Qwen Pakistan, #QwenLocalHackathon
 repo_link: TODO
 before_after:
-  prompt: "Mumtaz se 2000 mil gaye"  # from data/real_eval.jsonl, outputs from results_*_real_eval.jsonl
+  prompt: "Mumtaz se 2000 mil gaye"  # held-out, from data/real_eval.jsonl; outputs from results_*_real_eval.jsonl
   base_output: '{"type": "sale", "party": "Mumtaz", "item": "2000", "qty": 2000, "unit": "mil", "amount": 2000}'
   finetuned_output: '{"type": "payment", "party": "Mumtaz", "item": null, "qty": null, "unit": null, "amount": 2000}'

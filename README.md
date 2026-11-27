@@ -138,6 +138,17 @@ All numbers come from `evaluate.py` (temperature 0, Q4_K_M through Ollama 0.40.1
 | qwen3:1.7b (base) | real_eval.jsonl (50, hand-written) | 16/50 (32%) | 50/50 | 64% | 64% | 64% | 60% | 72% | 82% | 2.25 s |
 | munshi (fine-tuned) | real_eval.jsonl (50, hand-written) | **34/50 (68%)** | 50/50 | 86% | 98% | 90% | 92% | 94% | 94% | 2.35 s |
 
+For comparison, two larger general models with the same system prompt and the same eval files:
+
+| Model | Eval set | Exact match | Valid JSON | type | party | item | qty | unit | amount | Avg latency |
+|---|---|---|---|---|---|---|---|---|---|---|
+| qwen2.5:7b (4.7 GB) | eval.jsonl (150, synthetic) | 46/150 (31%) | 150/150 | 89% | 91% | 48% | 94% | 86% | 86% | 2.72 s |
+| qwen2.5:7b (4.7 GB) | real_eval.jsonl (50, hand-written) | 31/50 (62%) | 50/50 | 76% | 96% | 86% | 94% | 90% | 90% | 2.62 s |
+| llama3.2:3b (2.0 GB) | eval.jsonl (150, synthetic) | 5/150 (3%) | 150/150 | 61% | 57% | 34% | 66% | 49% | 71% | 2.39 s |
+| llama3.2:3b (2.0 GB) | real_eval.jsonl (50, hand-written) | 3/50 (6%) | 50/50 | 52% | 64% | 64% | 66% | 52% | 76% | 2.33 s |
+
+The 1.1 GB fine-tuned 1.7B beats the 7B on both sets (63% vs 31% synthetic, 68% vs 62% real). The 7B gets the transaction type right more often on the synthetic set (89% vs 81%), but often keeps the item as written instead of the standard name (48% item accuracy), which the system prompt alone does not teach. On the real set the gap is smaller (34 vs 31 of 50).
+
 The munshi synthetic row is from a second run: the PC went to sleep during the first one, which inflated its latency. Accuracy was identical apart from `amount` (95% in the first run).
 
 The most common remaining mistake is a customer **payment** read as **udhaar**: 12 of 150 synthetic and 4 of 50 real messages, mostly with wording the training data never uses (for example "adaigi", "hisaab clear kar diya"). That is why every entry is shown for confirmation before it is saved.

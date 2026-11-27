@@ -1,4 +1,4 @@
-# DRAFT showcase entry, matching finetune-anywhere schema/model.schema.json.
+# Showcase entry, matching finetune-anywhere schema/model.schema.json.
 # Goes in showcase/qwen-local-hackathon-2026/munshi/ of a finetune-anywhere fork.
 # Every TODO must be filled from real links before the PR; do not estimate.
 project_name: Munshi

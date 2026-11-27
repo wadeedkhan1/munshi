@@ -16,7 +16,7 @@ dataset:
   description: Synthetic Roman-Urdu shop messages (udhaar, payment, sale, purchase, expense) to JSON ledger entries, chat format. 1500 train / 150 valid / 150 eval with held-out names, items and phrasings, plus 50 hand-written real eval messages.
   size: 1500
   link: https://github.com/wadeedkhan1/munshi/tree/master/data
-model_link: TODO   # must be https://huggingface.co/... or https://modelscope.cn/...
+model_link: https://huggingface.co/wadeedkhan1/munshi-qwen3-1.7b-gguf
 quantization: Q4_K_M (GGUF)
 runtime: ollama
 hardware_tested: NVIDIA RTX 5060 (8 GB), Ollama 0.40.18, Q4_K_M

@@ -55,7 +55,7 @@ You need Python 3.10+ and [Ollama](https://ollama.com/download). The scripts use
 
 ```bash
 git clone https://github.com/wadeedkhan1/munshi && cd munshi
-# download finetuned-q4_k_m.gguf (TODO: Hugging Face link) into this folder
+hf download wadeedkhan1/munshi-qwen3-1.7b-gguf finetuned-q4_k_m.gguf --local-dir .   # pip install huggingface_hub
 ollama create munshi -f Modelfile
 python ledger.py
 ```

@@ -1,6 +1,4 @@
 ---
-# DRAFT: fill in every TODO before uploading to Hugging Face / ModelScope.
-license: TODO            # check that it is compatible with the base model (Qwen3-1.7B is Apache-2.0)
 base_model: Qwen/Qwen3-1.7B
 language:
   - ur
@@ -40,10 +38,13 @@ Use the exact system prompt from training (`system_prompt.txt` in the repo):
 You turn a shopkeeper's Roman Urdu message into one ledger entry. Reply with JSON only, with exactly these keys: "type" (one of "udhaar", "payment", "sale", "purchase", "expense"), "party" (person or supplier name, or null), "item" (standard item name, or null), "qty" (number or null), "unit" (kg, litre, packet, dozen, bori, piece, or null), "amount" (rupees as a number, or null).
 ```
 
-With Ollama:
+With Ollama, download the GGUF and the repo's `Modelfile` (which builds in the system prompt):
 
 ```
-ollama create munshi -f Modelfile     # Modelfile: FROM ./finetuned-q4_k_m.gguf, temperature 0
+git clone https://github.com/wadeedkhan1/munshi && cd munshi
+hf download wadeedkhan1/munshi-qwen3-1.7b-gguf finetuned-q4_k_m.gguf --local-dir .
+ollama create munshi -f Modelfile
+python ledger.py
 ```
 
 Then send the system prompt and the message to `/api/chat` with `"format": "json"` and `"think": false`. See `evaluate.py` and `ledger.py` in the repo.
@@ -93,7 +94,7 @@ The most common error is a customer `payment` predicted as `udhaar` (12/150 synt
 - Every sale in the training data uses the masculine verb "becha" and has a price, so a sale written with "bechi"/"beche" or without a price (for example "5 kilo cheeni bechi") can be labelled `purchase`.
 - The model expects the system prompt above. Without it (for example in a chat app that sends no system message), it does not produce ledger entries. The repo's `Modelfile` builds the prompt in.
 - If a message has no price, `amount` is `null`. The model is trained not to guess, so an udhaar entry may carry no rupee value.
-- Some training messages contain small grammar slips, such as a masculine verb after a female name. TODO: update this note if the generator is fixed.
+- Some training messages contain small grammar slips, such as a masculine verb after a female name.
 - Always show the extracted entry to the user before saving it.
 
 ## Citation / links

@@ -30,6 +30,14 @@ Output: {"type": "udhaar", "party": "Ahmed", "item": "chawal", "qty": 5, "unit":
 
 **Not intended for:** doing arithmetic or keeping balances, guessing prices that are not in the message, financial or legal advice, or saving entries without a person checking them.
 
+## Files
+
+| File | What it is |
+|---|---|
+| `finetuned-q4_k_m.gguf` | The fine-tuned model, merged and quantized to Q4_K_M (1.1 GB), for Ollama or llama.cpp |
+| `adapter/` | The LoRA adapter (rank 16, 70 MB) on `unsloth/Qwen3-1.7B-unsloth-bnb-4bit`, with tokenizer and chat template |
+| `Modelfile` | Ollama import file with the system prompt built in |
+
 ## How to use
 
 Use the exact system prompt from training (`system_prompt.txt` in the repo):

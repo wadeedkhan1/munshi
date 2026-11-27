@@ -70,9 +70,19 @@ ollama pull qwen3:1.7b
 python evaluate.py --eval data/eval.jsonl data/real_eval.jsonl --models qwen3:1.7b munshi
 ```
 
+## Model, data and method
+
+| | |
+|---|---|
+| **Base model** | [`Qwen/Qwen3-1.7B`](https://huggingface.co/Qwen/Qwen3-1.7B), loaded 4-bit as `unsloth/Qwen3-1.7B-unsloth-bnb-4bit` |
+| **Data** | Synthetic Roman-Urdu shop messages from `generate_dataset.py` (seed 42): 1500 train / 150 validation / 150 eval, in chat format. The eval split uses held-out names, items and phrasings, and never overlaps with training (`tests/test_leakage.py`). Plus 50 hand-written real messages (`data/real_eval.txt`) used only for testing. All in [`data/`](data/). |
+| **Method** | QLoRA with Unsloth via [finetune-anywhere](https://github.com/junaiddshaukat/finetune-anywhere): LoRA rank 16, alpha 32, learning rate 2e-4, 3 epochs (1125 steps), batch 1 × gradient accumulation 4, max length 1024, seed 42. Merged and exported to GGUF Q4_K_M (1.1 GB). |
+| **Hardware** | Trained and tested on one NVIDIA RTX 5060 (8 GB) GPU, Windows 11 + WSL2. Training took 21 minutes and about 3 GB of VRAM. Inference: Ollama 0.40.18, about 1.4 GB loaded, ~2.2 s per message. |
+| **Published** | [Hugging Face](https://huggingface.co/wadeedkhan1/munshi-qwen3-1.7b-gguf): the Q4_K_M GGUF, the LoRA adapter (`adapter/`) and the Ollama `Modelfile` |
+
 ## Train it yourself
 
-The model was trained locally in 21 minutes on an RTX 5060 (8 GB) with [finetune-anywhere](https://github.com/junaiddshaukat/finetune-anywhere) (QLoRA, Unsloth, 3 epochs on 1500 synthetic examples). Step-by-step instructions: [docs/TRAINING.md](docs/TRAINING.md).
+Step-by-step local training instructions: [docs/TRAINING.md](docs/TRAINING.md).
 
 | File | What it does |
 |---|---|

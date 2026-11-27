@@ -89,6 +89,6 @@ Same held-out prompts, real outputs:
 
 ## Team
 
-- TODO (display name): [@wadeedkhan1](https://github.com/wadeedkhan1)
+- Muhammad Wadeed Khan: [@wadeedkhan1](https://github.com/wadeedkhan1)
 
 Credits: [Qwen3](https://huggingface.co/Qwen/Qwen3-1.7B) by the Qwen team, [finetune-anywhere](https://github.com/junaiddshaukat/finetune-anywhere), [Unsloth](https://github.com/unslothai/unsloth), [llama.cpp](https://github.com/ggml-org/llama.cpp) and [Ollama](https://ollama.com).

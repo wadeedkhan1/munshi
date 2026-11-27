@@ -5,7 +5,7 @@ project_name: Munshi
 slug: munshi
 event: qwen-local-hackathon-2026
 members:
-  - name: TODO
+  - name: Muhammad Wadeed Khan
     github: wadeedkhan1
 one_liner: Offline bookkeeping for Pakistani shops - fine-tuned Qwen3 1.7B turns Roman-Urdu notes into ledger entries
 base_model: Qwen/Qwen3-1.7B

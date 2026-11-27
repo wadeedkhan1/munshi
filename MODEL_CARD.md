@@ -17,7 +17,7 @@ pipeline_tag: text-generation
 
 # Munshi: Qwen3 1.7B for Roman-Urdu shop ledger entries
 
-Munshi turns a shopkeeper's Roman-Urdu message into **one JSON ledger entry**. It is the extraction step of [Munshi](TODO-repo-url), an offline bookkeeping assistant for small shops in Pakistan, built for the Qwen Local Hackathon 2026.
+Munshi turns a shopkeeper's Roman-Urdu message into **one JSON ledger entry**. It is the extraction step of [Munshi](https://github.com/wadeedkhan1/munshi), an offline bookkeeping assistant for small shops in Pakistan, built for the Qwen Local Hackathon 2026.
 
 ```
 Input:  Ahmed ko 5 kilo chawal udhaar diye
@@ -66,7 +66,7 @@ The data is synthetic Roman-Urdu messages from `generate_dataset.py` (seed 42): 
 
 The eval split uses held-out names, items and phrasings. Exact eval messages never appear in training. Some eval rows still reuse a training phrasing and the shared expense vocabulary, so the synthetic eval is not entirely out-of-distribution. A separate hand-written real eval set has 50 messages (udhaar 15, payment 11, sale 9, expense 8, purchase 7); none of them appear in train or valid.
 
-Dataset link: TODO
+Dataset link: https://github.com/wadeedkhan1/munshi/tree/master/data
 
 ## Evaluation
 
@@ -98,6 +98,6 @@ The most common error is a customer `payment` predicted as `udhaar` (12/150 synt
 
 ## Citation / links
 
-- Code: TODO-repo-url
+- Code: https://github.com/wadeedkhan1/munshi
 - Training tool: https://github.com/junaiddshaukat/finetune-anywhere
 - Demo video: TODO

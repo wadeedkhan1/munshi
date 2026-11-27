@@ -1,9 +1,100 @@
-# Real, hand-written shopkeeper messages for evaluation. See data/REAL_EVAL.md.
-# One per line:  message | type | party | item | qty | unit | amount     ("-" = null)
-# type: udhaar, payment, sale, purchase, expense
-# unit: kg, litre, packet, dozen, bori, piece
-#
-# Examples (remove the leading "# " to use a line):
-# Ahmed ko 5 kilo chawal udhaar diye | udhaar | Ahmed | chawal | 5 | kg | -
-# Bilal ne 2000 jama karwaye | payment | Bilal | - | - | - | 2000
-# bijli ka bill 3500 diya | expense | - | bijli bill | - | - | 3500
+Tahir 2 kilo cheeni le gaya, paise kal dega
+  -> {"type": "udhaar", "party": "Tahir", "item": "cheeni", "qty": 2, "unit": "kg", "amount": null}
+Nasreen ke khate mein 1 darjan anday
+  -> {"type": "udhaar", "party": "Nasreen", "item": "anday", "qty": 1, "unit": "dozen", "amount": null}
+Junaid ne pichla hisaab clear kar diya 3200
+  -> {"type": "payment", "party": "Junaid", "item": null, "qty": null, "unit": null, "amount": 3200}
+aadha kilo ghee becha 350 ka
+  -> {"type": "sale", "party": null, "item": "ghee", "qty": 0.5, "unit": "kg", "amount": 350}
+Rehman se 4 bori aata aya 18000 ka bill
+  -> {"type": "purchase", "party": "Rehman", "item": "aata", "qty": 4, "unit": "bori", "amount": 18000}
+light ka bill 4,750 jama karwa diya
+  -> {"type": "expense", "party": null, "item": "bijli bill", "qty": null, "unit": null, "amount": 4750}
+Sohail ko 6 packet biscuit udhaar diye, 180 rupay
+  -> {"type": "udhaar", "party": "Sohail", "item": "biscuit", "qty": 6, "unit": "packet", "amount": 180}
+Mumtaz se 2000 mil gaye
+  -> {"type": "payment", "party": "Mumtaz", "item": null, "qty": null, "unit": null, "amount": 2000}
+dukan ki safai 300
+  -> {"type": "expense", "party": null, "item": "safai", "qty": null, "unit": null, "amount": 300}
+Kamal ko 3 litre doodh udhaar
+  -> {"type": "udhaar", "party": "Kamal", "item": "doodh", "qty": 3, "unit": "litre", "amount": null}
+5 kilo daal bechi 1,600 ki
+  -> {"type": "sale", "party": null, "item": "daal", "qty": 5, "unit": "kg", "amount": 1600}
+Asghar ne 750 de diye baqi baad mein
+  -> {"type": "payment", "party": "Asghar", "item": null, "qty": null, "unit": null, "amount": 750}
+Iqbal Traders se 10 packet chai patti mangwai 4500
+  -> {"type": "purchase", "party": "Iqbal Traders", "item": "chai patti", "qty": 10, "unit": "packet", "amount": 4500}
+Shabana ko 2 adad sabun udhaar diye
+  -> {"type": "udhaar", "party": "Shabana", "item": "sabun", "qty": 2, "unit": "piece", "amount": null}
+aaj 12 anday beche 360 ke
+  -> {"type": "sale", "party": null, "item": "anday", "qty": 12, "unit": "piece", "amount": 360}
+Waseem se 40 litre doodh aya, 8800 diye
+  -> {"type": "purchase", "party": "Waseem", "item": "doodh", "qty": 40, "unit": "litre", "amount": 8800}
+Noman bhai 1500 de gaye
+  -> {"type": "payment", "party": "Noman", "item": null, "qty": null, "unit": null, "amount": 1500}
+chai wale ko 200 diye
+  -> {"type": "expense", "party": null, "item": "chai", "qty": null, "unit": null, "amount": 200}
+Riaz ko 1 bori cheeni udhaar 7500 ki
+  -> {"type": "udhaar", "party": "Riaz", "item": "cheeni", "qty": 1, "unit": "bori", "amount": 7500}
+Farah ne 5 hazar jama kiye
+  -> {"type": "payment", "party": "Farah", "item": null, "qty": null, "unit": null, "amount": 5000}
+2 litre tel becha 1200 mein
+  -> {"type": "sale", "party": null, "item": "tel", "qty": 2, "unit": "litre", "amount": 1200}
+Akram ke khate mein 650 ka saman
+  -> {"type": "udhaar", "party": "Akram", "item": null, "qty": null, "unit": null, "amount": 650}
+Sadia ko 2 packet namak udhaar diye
+  -> {"type": "udhaar", "party": "Sadia", "item": "namak", "qty": 2, "unit": "packet", "amount": null}
+rent 15000 de diya
+  -> {"type": "expense", "party": null, "item": "kiraya", "qty": null, "unit": null, "amount": 15000}
+Khalid se 5 dozen anday khareede 1650
+  -> {"type": "purchase", "party": "Khalid", "item": "anday", "qty": 5, "unit": "dozen", "amount": 1650}
+Arshad ne udhaar wapis kiya 2,250
+  -> {"type": "payment", "party": "Arshad", "item": null, "qty": null, "unit": null, "amount": 2250}
+aadha kilo namak 25 rupay ka becha
+  -> {"type": "sale", "party": null, "item": "namak", "qty": 0.5, "unit": "kg", "amount": 25}
+Pervaiz ko 3 kilo aata do sau ka udhaar
+  -> {"type": "udhaar", "party": "Pervaiz", "item": "aata", "qty": 3, "unit": "kg", "amount": 200}
+petrol 1000 ka dalwaya
+  -> {"type": "expense", "party": null, "item": "petrol", "qty": null, "unit": null, "amount": 1000}
+Shakeel ne 10 hazar jama karaye
+  -> {"type": "payment", "party": "Shakeel", "item": null, "qty": null, "unit": null, "amount": 10000}
+Ghazala ko ek litre tel udhaar par diya 600
+  -> {"type": "udhaar", "party": "Ghazala", "item": "tel", "qty": 1, "unit": "litre", "amount": 600}
+4 packet surf bike 1000 ke
+  -> {"type": "sale", "party": null, "item": "surf", "qty": 4, "unit": "packet", "amount": 1000}
+Mirza Store se 20 kilo chawal khareede 6000
+  -> {"type": "purchase", "party": "Mirza Store", "item": "chawal", "qty": 20, "unit": "kg", "amount": 6000}
+Sajid ko 2 dozen anday de diye, likh lo
+  -> {"type": "udhaar", "party": "Sajid", "item": "anday", "qty": 2, "unit": "dozen", "amount": null}
+Uzma ka 800 aa gaya
+  -> {"type": "payment", "party": "Uzma", "item": null, "qty": null, "unit": null, "amount": 800}
+kiraya 20 hazar diya
+  -> {"type": "expense", "party": null, "item": "kiraya", "qty": null, "unit": null, "amount": 20000}
+Babar ko 3 kilo besan udhaar
+  -> {"type": "udhaar", "party": "Babar", "item": "besan", "qty": 3, "unit": "kg", "amount": null}
+1 bori maida becha 5200
+  -> {"type": "sale", "party": null, "item": "maida", "qty": 1, "unit": "bori", "amount": 5200}
+Tanveer se 50 sabun aye 3000 ke
+  -> {"type": "purchase", "party": "Tanveer", "item": "sabun", "qty": 50, "unit": "piece", "amount": 3000}
+Ahsan ne 450 diye
+  -> {"type": "payment", "party": "Ahsan", "item": null, "qty": null, "unit": null, "amount": 450}
+Kiran ko 2 litre doodh 440 ka udhaar
+  -> {"type": "udhaar", "party": "Kiran", "item": "doodh", "qty": 2, "unit": "litre", "amount": 440}
+3 kilo masoor ki daal bechi 900
+  -> {"type": "sale", "party": null, "item": "masoor daal", "qty": 3, "unit": "kg", "amount": 900}
+rickshaw 250
+  -> {"type": "expense", "party": null, "item": "rickshaw", "qty": null, "unit": null, "amount": 250}
+Moeen ko teen packet biscuit diye udhaar
+  -> {"type": "udhaar", "party": "Moeen", "item": "biscuit", "qty": 3, "unit": "packet", "amount": null}
+Zeeshan ne sara udhaar de diya 4100
+  -> {"type": "payment", "party": "Zeeshan", "item": null, "qty": null, "unit": null, "amount": 4100}
+Azhar Wholesale se 2 bori cheeni mangwai 15,000 ki
+  -> {"type": "purchase", "party": "Azhar Wholesale", "item": "cheeni", "qty": 2, "unit": "bori", "amount": 15000}
+Lubna ko 1 kilo ghee udhaar 700
+  -> {"type": "udhaar", "party": "Lubna", "item": "ghee", "qty": 1, "unit": "kg", "amount": 700}
+6 litre doodh nakad becha 1320
+  -> {"type": "sale", "party": null, "item": "doodh", "qty": 6, "unit": "litre", "amount": 1320}
+bijli ka bill bhara 6200
+  -> {"type": "expense", "party": null, "item": "bijli bill", "qty": null, "unit": null, "amount": 6200}
+Rashid ne 1,000 jama karwaye
+  -> {"type": "payment", "party": "Rashid", "item": null, "qty": null, "unit": null, "amount": 1000}

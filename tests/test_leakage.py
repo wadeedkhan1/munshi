@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from generate_dataset import ITEMS_EVAL, NAMES_EVAL
-from make_real_eval import parse_line
+from make_real_eval import parse_arrow, parse_line
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
@@ -58,8 +58,27 @@ def test_real_eval_line_format():
         parse_line("Bilal ne 2000 diye | gift | Bilal | - | - | - | 2000")
 
 
+def test_real_eval_arrow_format():
+    msg, entry = parse_arrow("Mumtaz se 2000 mil gaye ",
+                             '  -> {"type": "payment", "party": "Mumtaz", "item": null, "qty": null, "unit": null, "amount": 2000}')
+    assert msg == "Mumtaz se 2000 mil gaye"
+    assert entry == {"type": "payment", "party": "Mumtaz", "item": None, "qty": None, "unit": None, "amount": 2000}
+    for bad in ['-> {"type": "gift", "party": null, "item": null, "qty": null, "unit": null, "amount": 1}',
+                '-> {"type": "sale", "party": null, "item": null, "qty": "5", "unit": null, "amount": 1}',
+                '-> {"type": "sale", "amount": 1}',
+                '-> not json']:
+        with pytest.raises(ValueError):
+            parse_arrow("x", bad)
+
+
 def test_system_prompt_file_matches_training_prompt():
     from generate_dataset import SYSTEM
     prompt = (DATA.parent / "system_prompt.txt").read_text(encoding="utf-8").strip()
     assert prompt == SYSTEM
     assert all(r["messages"][0]["content"] == SYSTEM for r in load("eval"))
+
+
+def test_modelfile_system_matches_training_prompt():
+    from generate_dataset import SYSTEM
+    text = (DATA.parent / "Modelfile").read_text(encoding="utf-8")
+    assert text.split('SYSTEM """', 1)[1].split('"""', 1)[0] == SYSTEM

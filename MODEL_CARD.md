@@ -1,7 +1,7 @@
 ---
 # DRAFT: fill in every TODO before uploading to Hugging Face / ModelScope.
 license: TODO            # check that it is compatible with the base model (Qwen3-1.7B is Apache-2.0)
-base_model: Qwen/Qwen3-1.7B   # TODO: confirm the exact ID in finetune-anywhere configs/models.yaml ("starter")
+base_model: Qwen/Qwen3-1.7B
 language:
   - ur
 tags:
@@ -52,37 +52,42 @@ Then send the system prompt and the message to `/api/chat` with `"format": "json
 
 | | |
 |---|---|
-| Base model | Qwen3 1.7B (TODO: exact ID) |
-| Method | LoRA on a 4-bit base (QLoRA) with Unsloth + TRL SFTTrainer, via the finetune-anywhere Colab notebook |
-| Settings | TODO: confirm the values you used. The json-extractor recipe defaults are rank 16, alpha 32, learning rate 2e-4, 3 epochs, max sequence length 1024, batch size 1, gradient accumulation 4, seed 42 |
-| Hardware | TODO (e.g. Colab GPU type) |
-| Training time | TODO |
+| Base model | `Qwen/Qwen3-1.7B` (finetune-anywhere `starter` alias) |
+| Method | LoRA on a 4-bit base (QLoRA) with Unsloth + TRL SFTTrainer, via finetune-anywhere `paths/nvidia-gpu/train_unsloth.py` |
+| Settings | rank 16, alpha 32, learning rate 2e-4 (linear decay, Unsloth warm-up), 3 epochs (1125 steps), max sequence length 1024, batch size 1, gradient accumulation 4, seed 42 |
+| Hardware | NVIDIA RTX 5060 (8 GB), local, WSL2 |
+| Training time | 21 minutes (1265 s, from `run.json`) |
+| Loss | final train loss 0.068; validation loss 0.110 after epoch 1, 0.097 after epoch 3 |
 | Export | GGUF, Q4_K_M |
 
 ## Data
 
 The data is synthetic Roman-Urdu messages from `generate_dataset.py` (seed 42): **1500 train / 150 valid / 150 eval**, in chat format. Messages vary spelling (`chawal`/`chawl`), units (`kilo`, `darjan`, `bori`), amount wording (`dedh hazar`, `5k`, `10,000`), casing and filler words.
 
-The eval split uses held-out names, items and phrasings. Exact eval messages never appear in training. Some eval rows still reuse a training phrasing and the shared expense vocabulary, so the synthetic eval is not entirely out-of-distribution. A separate hand-written real eval set is TODO (n = TODO).
+The eval split uses held-out names, items and phrasings. Exact eval messages never appear in training. Some eval rows still reuse a training phrasing and the shared expense vocabulary, so the synthetic eval is not entirely out-of-distribution. A separate hand-written real eval set has 50 messages (udhaar 15, payment 11, sale 9, expense 8, purchase 7); none of them appear in train or valid.
 
 Dataset link: TODO
 
 ## Evaluation
 
-All results come from `evaluate.py` (temperature 0, Ollama). TODO: run it and fill in this table. Do not estimate.
+All results come from `evaluate.py` (temperature 0, Ollama). An exact match means all six fields are right.
 
 | Model | Eval set | Exact match | Valid JSON | Per-field (type / party / item / qty / unit / amount) | Avg latency |
 |---|---|---|---|---|---|
-| qwen3:1.7b (base) | synthetic eval (150) | TODO | TODO | TODO | TODO |
-| Munshi | synthetic eval (150) | TODO | TODO | TODO | TODO |
-| qwen3:1.7b (base) | real eval (TODO) | TODO | TODO | TODO | TODO |
-| Munshi | real eval (TODO) | TODO | TODO | TODO | TODO |
+| qwen3:1.7b (base) | synthetic eval (150) | 9/150 (6%) | 150/150 | 49 / 53 / 30 / 54 / 53 / 75 % | 2.25 s |
+| Munshi | synthetic eval (150) | **94/150 (63%)** | 150/150 | 81 / 91 / 79 / 91 / 91 / 96 % | 2.24 s |
+| qwen3:1.7b (base) | real eval (50) | 16/50 (32%) | 50/50 | 64 / 64 / 64 / 60 / 72 / 82 % | 2.25 s |
+| Munshi | real eval (50) | **34/50 (68%)** | 50/50 | 86 / 98 / 90 / 92 / 94 / 94 % | 2.35 s |
 
-Hardware used for evaluation: TODO
+Hardware used for evaluation: NVIDIA RTX 5060 (8 GB), Ollama 0.40.18, Q4_K_M GGUF.
+
+The most common error is a customer `payment` predicted as `udhaar` (12/150 synthetic, 4/50 real), usually for wording not in the training data.
 
 ## Limitations
 
 - It is trained on synthetic data with a small vocabulary: 25 training names, 12 items, 6 units and 8 expense kinds. Real messages with other items, multiple items per message, or Urdu script are out of scope.
+- Every sale in the training data uses the masculine verb "becha" and has a price, so a sale written with "bechi"/"beche" or without a price (for example "5 kilo cheeni bechi") can be labelled `purchase`.
+- The model expects the system prompt above. Without it (for example in a chat app that sends no system message), it does not produce ledger entries. The repo's `Modelfile` builds the prompt in.
 - If a message has no price, `amount` is `null`. The model is trained not to guess, so an udhaar entry may carry no rupee value.
 - Some training messages contain small grammar slips, such as a masculine verb after a female name. TODO: update this note if the generator is fixed.
 - Always show the extracted entry to the user before saving it.

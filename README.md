@@ -66,17 +66,49 @@ The eval split uses held-out customer names (for example Saleem, Mehwish, Ghulam
 
 `data/eval.jsonl` is synthetic. For a check on real messages, add 30–50 hand-written ones as described in [data/REAL_EVAL.md](data/REAL_EVAL.md).
 
-## Training (finetune-anywhere on Colab)
+## Training (finetune-anywhere, local NVIDIA GPU)
 
-Munshi is trained with the [finetune-anywhere](https://github.com/junaiddshaukat/finetune-anywhere) Colab notebook ([open in Colab](https://colab.research.google.com/github/junaiddshaukat/finetune-anywhere/blob/main/paths/colab/finetune_unsloth_colab.ipynb)). The notebook does a LoRA fine-tune on a 4-bit base (QLoRA) with Unsloth and exports a Q4_K_M GGUF.
+Munshi is trained locally on an RTX 5060 (8 GB) with the [finetune-anywhere](https://github.com/junaiddshaukat/finetune-anywhere) NVIDIA path (`paths/nvidia-gpu/train_unsloth.py`). It does a LoRA fine-tune on a 4-bit base (QLoRA) of `Qwen/Qwen3-1.7B` (the `starter` alias) with Unsloth and exports a Q4_K_M GGUF. On Windows it runs inside WSL2 (Ubuntu); the finetune-anywhere environment targets Linux and Python 3.11.
 
-1. **Create the recipe.** Fork finetune-anywhere and copy `recipes/json-extractor` to `recipes/munshi`.
-2. **Swap in the data.** Replace `recipes/munshi/data/train.jsonl`, `valid.jsonl` and `eval.jsonl` with the three files from this repo's `data/`. In `recipes/munshi/config.yaml`, set `recipe: munshi`. The json-extractor recipe also has a `data/manifest.json`; update it to describe the new data (TODO: check whether the notebook reads it).
-3. **Point the notebook at your fork.** The notebook clones the upstream repo, so change the `git clone` URL in the setup cell to your fork. Alternatively, keep the upstream clone and, in a new cell after it, run `!cp -r recipes/json-extractor recipes/munshi`, then upload the three data files into `recipes/munshi/data/` from the Files panel.
-4. **Settings cell.** Set `RECIPE = 'munshi'` and keep `MODEL_ALIAS = 'starter'` (Qwen3 1.7B). Run all cells.
-5. **Get the GGUF.** Set `DOWNLOAD_GGUF = True`, or `SAVE_TO_DRIVE = True`, to keep the Q4_K_M file. Save it next to the `Modelfile` as `finetuned-q4_k_m.gguf` and run `ollama create munshi -f Modelfile`.
+1. **Set up WSL once.** In Ubuntu, check that `nvidia-smi` shows the GPU. Don't install a Linux NVIDIA driver inside WSL. Then create the training environment. `uv` installs Python 3.11 without needing sudo:
 
-The notebook also writes a small `run-evidence.zip` (run settings, training log and its own comparison). Keep it with your results.
+   ```bash
+   curl -LsSf https://astral.sh/uv/install.sh | sh && source ~/.bashrc
+   cd ~ && git clone https://github.com/junaiddshaukat/finetune-anywhere && cd finetune-anywhere
+   uv venv -p 3.11 .venv-nvidia && source .venv-nvidia/bin/activate
+   uv pip install -r paths/nvidia-gpu/requirements.txt
+   python -c 'import torch; print(torch.__version__, torch.cuda.get_device_name(0)); assert torch.cuda.is_available()'
+   ```
+
+2. **Add the Munshi recipe.** Copy the json-extractor settings and this repo's data:
+
+   ```bash
+   mkdir -p recipes/munshi/data
+   sed 's/^recipe: .*/recipe: munshi/' recipes/json-extractor/config.yaml > recipes/munshi/config.yaml
+   cp /mnt/d/Repos/Munshi/data/{train,valid,eval}.jsonl recipes/munshi/data/
+   ```
+
+3. **Smoke test.** This runs a few steps to check the setup, not the model quality:
+
+   ```bash
+   python paths/nvidia-gpu/train_unsloth.py --config recipes/munshi/config.yaml --max-steps 5 --output outputs/smoke
+   ```
+
+4. **Train and export.** The settings come from `recipes/munshi/config.yaml` (rank 16, alpha 32, learning rate 2e-4, 3 epochs, batch size 1, gradient accumulation 4, seed 42):
+
+   ```bash
+   python paths/nvidia-gpu/train_unsloth.py --config recipes/munshi/config.yaml --export-gguf
+   ```
+
+   This writes the adapter, merged weights and `run.json` under `outputs/munshi/`, and the Q4_K_M GGUF to `outputs/munshi/gguf_gguf/Qwen3-1.7B.Q4_K_M.gguf` (about 1.1 GB). Training runs on the GPU. The merge and the GGUF conversion afterwards run on the CPU, so the GPU sits idle for the last few minutes.
+
+5. **Import into Ollama.** Copy the GGUF next to the `Modelfile`, then in Windows PowerShell run `ollama create munshi -f Modelfile`:
+
+   ```bash
+   cp outputs/munshi/gguf_gguf/Qwen3-1.7B.Q4_K_M.gguf /mnt/d/Repos/Munshi/finetuned-q4_k_m.gguf
+   ```
+
+Keep `outputs/munshi/run.json` (settings, versions, GPU, training time and data hashes) with your results. If the merge or GGUF export runs out of memory, give WSL more RAM in `%UserProfile%\.wslconfig` (`[wsl2]` then `memory=12GB`), run `wsl --shutdown` and try again. `run.json` is written before the export step, so the training is not lost.
 
 ## Evaluating
 
@@ -97,19 +129,25 @@ Type a message, or one of these commands: `hisaab` (who owes how much), `list` (
 
 ## Results
 
-All numbers come from `evaluate.py`. Nothing here has been run yet.
+All numbers come from `evaluate.py` (temperature 0, Q4_K_M through Ollama 0.40.18 on an RTX 5060 8 GB, run on 27 Nov 2026).
 
-| Model | Eval set | Exact match | Valid JSON | type | party | item | qty | unit | amount | Avg latency | Hardware |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| qwen3:1.7b (base) | eval.jsonl (150, synthetic) | | | | | | | | | | |
-| munshi (fine-tuned) | eval.jsonl (150, synthetic) | | | | | | | | | | |
-| qwen3:1.7b (base) | real_eval.jsonl (TODO n, hand-written) | | | | | | | | | | |
-| munshi (fine-tuned) | real_eval.jsonl (TODO n, hand-written) | | | | | | | | | | |
+| Model | Eval set | Exact match | Valid JSON | type | party | item | qty | unit | amount | Avg latency |
+|---|---|---|---|---|---|---|---|---|---|---|
+| qwen3:1.7b (base) | eval.jsonl (150, synthetic) | 9/150 (6%) | 150/150 | 49% | 53% | 30% | 54% | 53% | 75% | 2.25 s |
+| munshi (fine-tuned) | eval.jsonl (150, synthetic) | **94/150 (63%)** | 150/150 | 81% | 91% | 79% | 91% | 91% | 96% | 2.24 s |
+| qwen3:1.7b (base) | real_eval.jsonl (50, hand-written) | 16/50 (32%) | 50/50 | 64% | 64% | 64% | 60% | 72% | 82% | 2.25 s |
+| munshi (fine-tuned) | real_eval.jsonl (50, hand-written) | **34/50 (68%)** | 50/50 | 86% | 98% | 90% | 92% | 94% | 94% | 2.35 s |
+
+The munshi synthetic row is from a second run: the PC went to sleep during the first one, which inflated its latency. Accuracy was identical apart from `amount` (95% in the first run).
+
+The most common remaining mistake is a customer **payment** read as **udhaar**: 12 of 150 synthetic and 4 of 50 real messages, mostly with wording the training data never uses (for example "adaigi", "hisaab clear kar diya"). That is why every entry is shown for confirmation before it is saved.
 
 ## Known limitations
 
 - `hisaab` adds up `amount` only. An udhaar message without a price, like "Ahmed ko 5 kilo chawal udhaar diye", is saved with `amount: null` and adds Rs 0 to the balance. The model is not asked to guess prices, and shouldn't be.
 - The training data is synthetic, so real messages will be messier. That is why the real eval set exists.
+- Every sale in the training data uses the masculine verb "becha" and has a price. A sale written with "bechi"/"beche" or without a price, like "5 kilo cheeni bechi", can come out as `purchase`.
+- The model needs the system prompt from `system_prompt.txt`. `ledger.py` and `evaluate.py` send it, and the `Modelfile` builds it in for `ollama run munshi` and the Ollama app.
 
 ## Development
 

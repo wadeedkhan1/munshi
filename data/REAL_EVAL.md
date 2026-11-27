@@ -18,6 +18,13 @@
    bijli ka bill 3500 diya | expense | - | bijli bill | - | - | 3500
    ```
 
+   Or put the message on one line and its JSON entry on the next, after `->` (the two layouts can be mixed):
+
+   ```
+   Mumtaz se 2000 mil gaye
+     -> {"type": "payment", "party": "Mumtaz", "item": null, "qty": null, "unit": null, "amount": 2000}
+   ```
+
 2. Build the JSONL. This adds the system prompt from `system_prompt.txt`, checks every field, and skips any message that is already in train/valid:
 
    ```

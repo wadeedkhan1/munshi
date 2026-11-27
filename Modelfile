@@ -1,6 +1,10 @@
 # Munshi: fine-tuned Qwen3 1.7B (Roman Urdu message -> JSON ledger entry)
 # Build:  ollama create munshi -f Modelfile
 # Run:    ollama run munshi
+# SYSTEM must stay identical to system_prompt.txt (tests/test_leakage.py checks it). It lets
+# "ollama run" and the Ollama app work without sending a system prompt; when a request sends
+# its own system message (ledger.py, evaluate.py), Ollama uses that one instead.
 FROM ./finetuned-q4_k_m.gguf
 PARAMETER temperature 0
 PARAMETER num_ctx 2048
+SYSTEM """You turn a shopkeeper's Roman Urdu message into one ledger entry. Reply with JSON only, with exactly these keys: "type" (one of "udhaar", "payment", "sale", "purchase", "expense"), "party" (person or supplier name, or null), "item" (standard item name, or null), "qty" (number or null), "unit" (kg, litre, packet, dozen, bori, piece, or null), "amount" (rupees as a number, or null)."""

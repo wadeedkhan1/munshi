@@ -101,4 +101,4 @@ The most common error is a customer `payment` predicted as `udhaar` (12/150 synt
 
 - Code: https://github.com/wadeedkhan1/munshi
 - Training tool: https://github.com/junaiddshaukat/finetune-anywhere
-- Demo video: TODO
+- Demo video: https://www.linkedin.com/posts/wadeedkhan_qwenlocalhackathon-qwen-finetuning-ugcPost-7532132908493541376-olv7/

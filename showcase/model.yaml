@@ -20,7 +20,7 @@ model_link: https://huggingface.co/wadeedkhan1/munshi-qwen3-1.7b-gguf
 quantization: Q4_K_M (GGUF)
 runtime: ollama
 hardware_tested: NVIDIA RTX 5060 (8 GB), Ollama 0.40.18, Q4_K_M
-demo_video: TODO   # public LinkedIn or X post tagging M Junaid and Qwen Pakistan, #QwenLocalHackathon
+demo_video: https://www.linkedin.com/posts/wadeedkhan_qwenlocalhackathon-qwen-finetuning-ugcPost-7532132908493541376-olv7/
 repo_link: https://github.com/wadeedkhan1/munshi
 before_after:
   prompt: "Mumtaz se 2000 mil gaye"  # held-out, from data/real_eval.jsonl; outputs from results_*_real_eval.jsonl

@@ -3,7 +3,8 @@
 </p>
 
 <p align="center"><b>An offline bookkeeping assistant for small shopkeepers in Pakistan.</b><br>
-Built for the Qwen Local Hackathon 2026.</p>
+Built for the Qwen Local Hackathon 2026.<br>
+<a href="https://www.linkedin.com/posts/wadeedkhan_qwenlocalhackathon-qwen-finetuning-ugcPost-7532132908493541376-olv7/">Demo video</a> · <a href="https://huggingface.co/wadeedkhan1/munshi-qwen3-1.7b-gguf">Model on Hugging Face</a></p>
 
 ---
 
